@@ -1,0 +1,16 @@
+@startuml signal-chain
+' The chain that ate the words. Rendered inline in index.html as HTML;
+' this source exists for regeneration per explainer conventions.
+left to right direction
+rectangle "Voice\n(short isolated words)" as V
+rectangle "AirPods DSP\n(noise suppression,\nwake-up ramp)" as A
+rectangle "Bluetooth HFP\n(narrowband link)" as B
+rectangle "macOS input" as M
+rectangle "Browser\nns / agc / ec" as N
+rectangle "App\n(gate → ASR)" as APP
+V --> A : full words
+A --> B : onsets eaten
+B --> M : fragments
+M --> N : fragments
+N --> APP : "of" (0.3s tails)
+@enduml
